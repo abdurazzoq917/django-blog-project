@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block content %}
+    <article class="post-detail">
+        <div class="post-meta">
+            <span>Muallif: {{ post.author.username }}</span>
+            <span>{{ post.created_at|date:"d.m.Y H:i" }}</span>
+            <span class="status status-{{ post.status }}">
+                {{ post.get_status_display }}
+            </span>
+        </div>
+
+        <h1>{{ post.title }}</h1>
+
+        <div class="post-content">
+            {{ post.content|linebreaks }}
+        </div>
+
+        {% if user == post.author %}
+            <div class="actions">
+                <a
+                    href="{% url 'blog:post-update' post.pk %}"
+                    class="button"
+                >
+                    Tahrirlash
+                </a>
+
+                <a
+                    href="{% url 'blog:post-delete' post.pk %}"
+                    class="button button-danger"
+                >
+                    O‘chirish
+                </a>
+            </div>
+        {% endif %}
+    </article>
+{% endblock %}

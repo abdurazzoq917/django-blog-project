@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Tizimga kirish
+{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>Tizimga kirish</h1>
+
+        {% if form.errors %}
+            <div class="error-message">
+                Username yoki parol noto‘g‘ri.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            {% if next %}
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ next }}"
+                >
+            {% endif %}
+
+            <button
+                type="submit"
+                class="button"
+            >
+                Kirish
+            </button>
+        </form>
+
+        <p class="form-footer">
+            Akkauntingiz yo‘qmi?
+
+            <a href="{% url 'register' %}">
+                Ro‘yxatdan o‘ting
+            </a>
+        </p>
+    </section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Mening postlarim
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div>
+            <h1>Mening postlarim</h1>
+            <p>
+                Draft va e’lon qilingan barcha postlaringiz.
+            </p>
+        </div>
+
+        <a
+            href="{% url 'blog:post-create' %}"
+            class="button"
+        >
+            Yangi post
+        </a>
+    </section>
+
+    <section class="post-grid">
+        {% for post in posts %}
+            <article class="post-card">
+                <div class="post-meta">
+                    <span>{{ post.created_at|date:"d.m.Y H:i" }}</span>
+
+                    <span class="status status-{{ post.status }}">
+                        {{ post.get_status_display }}
+                    </span>
+                </div>
+
+                <h2>
+                    <a href="{{ post.get_absolute_url }}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+
+                <p>
+                    {{ post.content|truncatewords:20 }}
+                </p>
+
+                <div class="actions">
+                    <a
+                        href="{% url 'blog:post-update' post.pk %}"
+                        class="button button-small"
+                    >
+                        Tahrirlash
+                    </a>
+
+                    <a
+                        href="{% url 'blog:post-delete' post.pk %}"
+                        class="button button-small button-danger"
+                    >
+                        O‘chirish
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <h2>Sizda postlar mavjud emas</h2>
+
+                <a
+                    href="{% url 'blog:post-create' %}"
+                    class="button"
+                >
+                    Birinchi postni yarating
+                </a>
+            </div>
+        {% endfor %}
+    </section>
+{% endblock %}

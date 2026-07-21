@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if object %}
+        Postni tahrirlash
+    {% else %}
+        Yangi post
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        {% if object %}
+            <h1>Postni tahrirlash</h1>
+        {% else %}
+            <h1>Yangi post yaratish</h1>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                class="button"
+            >
+                Saqlash
+            </button>
+
+            <a
+                href="{% url 'blog:home' %}"
+                class="button button-secondary"
+            >
+                Bekor qilish
+            </a>
+        </form>
+    </section>
+{% endblock %}

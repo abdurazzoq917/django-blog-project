@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Postni o‘chirish
+{% endblock %}
+
+{% block content %}
+    <section class="form-card">
+        <h1>Postni o‘chirish</h1>
+
+        <p>
+            “{{ object.title }}” postini o‘chirishga ishonchingiz komilmi?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="button button-danger"
+            >
+                Ha, o‘chirish
+            </button>
+
+            <a
+                href="{{ object.get_absolute_url }}"
+                class="button button-secondary"
+            >
+                Bekor qilish
+            </a>
+        </form>
+    </section>
+{% endblock %}
